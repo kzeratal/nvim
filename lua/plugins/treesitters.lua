@@ -9,6 +9,7 @@ return {
                 "bash",
                 "c",
                 "cpp",
+                "dockerfile",
                 "lua",
                 "markdown",
                 "markdown_inline",
