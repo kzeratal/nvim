@@ -5,8 +5,24 @@ vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
-vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gjzz' : 'jzz'", { expr = true, silent = true })
-vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gkzz' : 'kzz'", { expr = true, silent = true })
+local function move_and_center(motion)
+    local count = vim.v.count
+    local keys = count == 0 and "g" .. motion or count .. motion
+    vim.cmd.normal({ args = { keys }, bang = true })
+
+    local middle_row = math.ceil(vim.api.nvim_win_get_height(0) / 2)
+    local screen_delta = vim.fn.winline() - middle_row
+    if screen_delta ~= 0 then
+        local scroll = vim.keycode(screen_delta > 0 and "<C-e>" or "<C-y>")
+        vim.cmd.normal({ args = { math.abs(screen_delta) .. scroll }, bang = true })
+    end
+end
+
+for _, motion in ipairs({ "j", "k" }) do
+    vim.keymap.set({ "n", "x" }, motion, function()
+        move_and_center(motion)
+    end, { silent = true })
+end
 
 vim.keymap.set({ "n", "x" }, "G", "Gzz", { silent = true })
 vim.keymap.set("n", "n", "nzzzv", { silent = true })
