@@ -19,3 +19,12 @@ vim.api.nvim_create_autocmd("FileType", {
         end, { buffer = args.buf, silent = true })
     end,
 })
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+    desc = "Center the cursor after yanking",
+    callback = function()
+        if vim.v.event.operator == "y" then
+            vim.cmd("normal! zz")
+        end
+    end,
+})
