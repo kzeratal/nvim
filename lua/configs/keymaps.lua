@@ -14,6 +14,13 @@ vim.keymap.set("n", "N", "Nzzzv", { silent = true })
 vim.keymap.set("n", "*", "*zzzv", { silent = true })
 vim.keymap.set("n", "#", "#zzzv", { silent = true })
 
+vim.keymap.set("c", "<CR>", function()
+    if vim.fn.getcmdtype() == ":" and vim.fn.getcmdline():match("^%s*%d+%s*$") then
+        return "<CR><Cmd>normal! zz<CR>"
+    end
+    return "<CR>"
+end, { expr = true })
+
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { silent = true })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { silent = true })
 
