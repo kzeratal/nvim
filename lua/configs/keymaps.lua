@@ -5,10 +5,10 @@ vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
-vim.keymap.set("n", "j", "v:count == 0 ? 'gjzz' : 'jzz'", { expr = true, silent = true })
-vim.keymap.set("n", "k", "v:count == 0 ? 'gkzz' : 'kzz'", { expr = true, silent = true })
+vim.keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gjzz' : 'jzz'", { expr = true, silent = true })
+vim.keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gkzz' : 'kzz'", { expr = true, silent = true })
 
-vim.keymap.set("n", "G", "Gzz", { silent = true })
+vim.keymap.set({ "n", "x" }, "G", "Gzz", { silent = true })
 vim.keymap.set("n", "n", "nzzzv", { silent = true })
 vim.keymap.set("n", "N", "Nzzzv", { silent = true })
 vim.keymap.set("n", "*", "*zzzv", { silent = true })
@@ -21,8 +21,8 @@ vim.keymap.set("c", "<CR>", function()
     return "<CR>"
 end, { expr = true })
 
-vim.keymap.set("n", "<C-d>", "<C-d>zz", { silent = true })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", { silent = true })
+vim.keymap.set({ "n", "x" }, "<C-d>", "<C-d>zz", { silent = true })
+vim.keymap.set({ "n", "x" }, "<C-u>", "<C-u>zz", { silent = true })
 
 vim.keymap.set("x", "<", "<gv")
 vim.keymap.set("x", ">", ">gv")
