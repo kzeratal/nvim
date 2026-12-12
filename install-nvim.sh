@@ -2,7 +2,7 @@
 
 set -e
 
-NVIM_VERSION="v0.11.3"
+NVIM_VERSION="v0.12.7"
 NVIM_URL="https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-x86_64.tar.gz"
 TEMP_DIR="/tmp/nvim-install"
 
