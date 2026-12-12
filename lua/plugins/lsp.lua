@@ -16,7 +16,6 @@ return {
                     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
                     vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
                     vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-                    vim.keymap.set("n", "rn", vim.lsp.buf.rename, opts)
                     vim.keymap.set("i", "<C-h>", vim.lsp.buf.signature_help, opts)
                     vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
                     vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
