@@ -1,11 +1,11 @@
 return {
     {
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
         opts = {},
     },
     {
-        "williamboman/mason-lspconfig.nvim",
-        dependencies = { "williamboman/mason.nvim", "neovim/nvim-lspconfig" },
+        "mason-org/mason-lspconfig.nvim",
+        dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
         config = function()
             local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
@@ -48,6 +48,7 @@ return {
 
             require("mason-lspconfig").setup({
                 ensure_installed = vim.tbl_keys(servers),
+                automatic_enable = false,
             })
 
             for server_name, server_config in pairs(servers) do
@@ -57,8 +58,5 @@ return {
                 vim.lsp.enable(server_name)
             end
         end,
-    },
-    {
-        "neovim/nvim-lspconfig",
     },
 }
