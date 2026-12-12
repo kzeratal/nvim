@@ -14,7 +14,6 @@ return {
                     local opts = { noremap = true, silent = true, buffer = args.buf }
                     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
                     vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-                    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
                     vim.keymap.set("i", "<C-h>", vim.lsp.buf.signature_help, opts)
                     vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
                 end,
