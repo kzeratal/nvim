@@ -5,7 +5,7 @@ return {
             c = { "clang_format" },
             cpp = { "clang_format" },
             lua = { "stylua" },
-            python = { "isort", "ruff_format" },
+            python = { "ruff_organize_imports", "ruff_format" },
         },
         formatters = {
             stylua = {
