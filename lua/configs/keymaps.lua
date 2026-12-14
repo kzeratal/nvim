@@ -38,7 +38,11 @@ vim.keymap.set("n", "*", "*zzzv", { silent = true })
 vim.keymap.set("n", "#", "#zzzv", { silent = true })
 
 vim.keymap.set("c", "<CR>", function()
-    if vim.fn.getcmdtype() == ":" and vim.fn.getcmdline():match("^%s*%d+%s*$") then
+    local cmd_type = vim.fn.getcmdtype()
+    if cmd_type == "/" or cmd_type == "?" then
+        return "<CR><Cmd>normal! zzzv<CR>"
+    end
+    if cmd_type == ":" and vim.fn.getcmdline():match("^%s*%d+%s*$") then
         return "<CR><Cmd>normal! zz<CR>"
     end
     return "<CR>"
