@@ -18,8 +18,15 @@ local function move_and_center(motion)
     end
 end
 
-for _, motion in ipairs({ "j", "k" }) do
-    vim.keymap.set({ "n", "x" }, motion, function()
+local center_motions = {
+    j = "j",
+    k = "k",
+    ["<Down>"] = "j",
+    ["<Up>"] = "k",
+}
+
+for key, motion in pairs(center_motions) do
+    vim.keymap.set({ "n", "x" }, key, function()
         move_and_center(motion)
     end, { silent = true })
 end
