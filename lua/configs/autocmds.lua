@@ -30,7 +30,7 @@ local function center_cursor()
     end
 end
 
-vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+vim.api.nvim_create_autocmd("CursorMoved", {
     desc = "Center the cursor in editing windows and netrw",
     callback = function(args)
         if vim.bo.buftype ~= "" and vim.bo.filetype ~= "netrw" then
